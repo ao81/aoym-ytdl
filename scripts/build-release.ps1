@@ -31,4 +31,4 @@ $archive = Join-Path $artifacts "$baseName.zip"
 $packageFiles = 'aoym-ytdl.exe', 'setup-tools.cmd', 'README.md', 'LICENSE-dotnet.txt', 'ThirdPartyNotices-dotnet.txt'
 Compress-Archive -LiteralPath ($packageFiles | ForEach-Object { Join-Path $staging $_ }) -DestinationPath $archive -Force
 $hash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
-Set-Content -LiteralPath "$archive.sha256" -Value "$hash  $baseName.zip" -Encoding ascii
+Set-Content -LiteralPath "$archive.sha256" -Value "$hash  $baseName.zip" -Encoding ascii -NoNewline

@@ -61,6 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           asset="aoym-ytdl-${RELEASE_TAG}-win-x64.zip"
+          sed -i 's/\r$//' "$asset.sha256"
           sha256sum --check "$asset.sha256"
           gh release create "$RELEASE_TAG" "$asset" "$asset.sha256" --repo "$GITHUB_REPOSITORY" \
             --verify-tag --title "aoym ytdl $RELEASE_TAG" \
