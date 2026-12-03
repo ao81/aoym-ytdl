@@ -29,3 +29,5 @@ dotnet run --project tests/AoymYtdl.Tests.csproj -c Release
 ```
 
 GitHub Actions は `main` への push とプルリクエストでビルドとテストを実行します。`src/AoymYtdl.csproj` のバージョンと一致する `vX.Y.Z` タグを push すると、同じ検証を通過した Windows x64 用 ZIP と SHA-256 が GitHub Releases に公開されます。
+
+すでに push 済みのタグを公開する場合は、Actions の **Build and release → Run workflow** で既存のタグを指定します。
